@@ -100,3 +100,22 @@
 /* Condições do plano visíveis sem poluir a hierarquia da oferta. */
 .p20-pro-plan-note{max-width:430px;margin:-14px 0 24px;color:#aaa3b8;font-size:.62rem;line-height:1.55}.p20-pro-plan-note i{margin-right:4px;color:var(--p20-blue)}
 @media(max-width:780px){.p20-pro-plan-note{margin-top:-10px;font-size:.59rem}}
+.shared-header { position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%); width: min(1180px, calc(100% - 48px)); height: 48px; padding: 0 5px 0 10px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,.15); border-radius: 30px; background: #100a30; color: white; box-sizing: border-box; }
+.shared-header img { width: 30px; height: 30px; object-fit: contain; display: block; }
+.shared-header nav { display: flex; align-items: center; gap: 4px; }
+.shared-header nav a, .shared-cta { color: white; text-decoration: none; font-size: .7rem; font-weight: 600; padding: 8px 12px; border-radius: 30px; }
+.shared-header nav a:hover { background: rgba(255,255,255,.1); }
+.shared-header .shared-cta { background: #83b9dd; color: #1c1445; padding: 9px 16px; }
+.shared-menu { display: none; color: white; border: 0; background: none; font-size: 1.2rem; cursor: pointer; }
+.shared-footer { background: #100a30; color: white; padding: 70px max(24px, calc((100% - 1200px)/2)) 24px; }
+.shared-footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; }
+.shared-footer img { width: 48px; height: 48px; object-fit: contain; }
+.shared-footer p { color: rgba(255,255,255,.65); max-width: 36ch; line-height: 1.7; }
+.shared-footer h4 { margin: 0 0 16px; }
+.shared-footer a { display: block; color: rgba(255,255,255,.7); text-decoration: none; margin-bottom: 10px; }
+.shared-footer a:hover { color: #83b9dd; }
+.shared-footer .shared-copyright { max-width: none; margin: 48px 0 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; }
+@media (max-width: 760px) { .shared-header { width: calc(100% - 36px); top: 7px; padding: 0 12px; } .shared-menu { display: block; } .shared-cta { display: none; } .shared-header nav { display: none; position: absolute; top: 50px; left: 0; right: 0; padding: 12px; background: #100a30; border-radius: 0 0 18px 18px; } .shared-header nav.is-open { display: grid; } .shared-header nav a { font-size: .9rem; } .shared-footer-inner { grid-template-columns: 1fr; gap: 28px; } }
+/* Campo de partículas da hero Mireva Ativa. */
+.p20-hero::before, .p20-hero::after { display: none; }
+.p20-hero { background: radial-gradient(ellipse at 50% 48%, #201750 0%, #100a2e 65%, #0f082b 100%); }

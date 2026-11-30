@@ -11,10 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="mireva.css?v=57">
-  <link rel="stylesheet" href="novo.css?v=2">
-  <link rel="stylesheet" href="novo-fx.css?v=1">
+  <link rel="stylesheet" href="novo.css?v=16">
+  <link rel="stylesheet" href="novo-fx.css?v=14">
 </head>
 <body class="nv-page">
+  <header class="header" id="header">
     <a href="#inicio" class="logo">
       <img src="img/logo-branca.png" alt="Logo Mireva" width="256" height="256" decoding="async">
       <span></span>
@@ -23,7 +24,7 @@
     <nav class="nav" id="nav">
       <a href="#servicos">Soluções</a>
       <a href="#portfolio">Projetos</a>
-      <a href="#projeto-20">Projeto 20</a>
+      <a href="projeto-20/index.html">Mireva Ativa</a>
       <a href="#contato">Contato</a>
     </nav>
 
@@ -68,14 +69,6 @@
     </div>
   </section>
 
-  <!-- ========== FAIXA ========== -->
-  <div class="nv-marquee" aria-hidden="true">
-    <div class="nv-marquee-track">
-      <span>Landing pages</span><i>✦</i><span>Sites institucionais</span><i>✦</i><span>Sistemas web</span><i>✦</i><span>Automações</span><i>✦</i><span>WhatsApp integrado</span><i>✦</i><span>SEO</span><i>✦</i>
-      <span>Landing pages</span><i>✦</i><span>Sites institucionais</span><i>✦</i><span>Sistemas web</span><i>✦</i><span>Automações</span><i>✦</i><span>WhatsApp integrado</span><i>✦</i><span>SEO</span><i>✦</i>
-    </div>
-  </div>
-
   <main class="nv-main">
 
   <!-- ========== PROBLEMA ========== -->
@@ -103,9 +96,9 @@
       </div>
 
       <div class="nv-pains">
-        <article class="nv-pain nv-reveal"><span>01</span><h3>Perfil não é endereço</h3><p>Instagram mostra o trabalho, mas não aparece quando alguém pesquisa o seu serviço na sua região.</p></article>
-        <article class="nv-pain nv-reveal"><span>02</span><h3>Orçamento que some</h3><p>Pedido perdido no meio das conversas do WhatsApp, sem saber de onde veio nem quem respondeu.</p></article>
-        <article class="nv-pain nv-reveal"><span>03</span><h3>Planilha virando sistema</h3><p>Agenda no caderno, estoque na planilha, cliente no áudio. A operação cresce e o controle não acompanha.</p></article>
+        <article class="nv-pain nv-reveal"><span>01</span><h3>Seu negócio precisa ser encontrado</h3><p>Um site reúne seus serviços, localização e contatos em um endereço que pode aparecer nas buscas do Google.</p></article>
+        <article class="nv-pain nv-reveal"><span>02</span><h3>Facilite o contato com clientes</h3><p>Com informações claras e um botão para o WhatsApp, quem chega ao site sabe como pedir um orçamento ou agendar.</p></article>
+        <article class="nv-pain nv-reveal"><span>03</span><h3>Organize a rotina da empresa</h3><p>Um sistema pode reunir agendamentos, estoque e dados de clientes em um só lugar, conforme a necessidade do negócio.</p></article>
       </div>
     </div>
   </section>
@@ -133,15 +126,16 @@
                 <img src="img/landingPages/landingPageAutomoveis.webp" alt="">
               </div>
             </div>
+            <div class="nv-laptop-deck"><div class="nv-laptop-keyboard"></div><div class="nv-laptop-trackpad"></div></div>
             <div class="nv-laptop-base"></div>
           </div>
         </div>
 
         <ol class="nv-steps">
-          <li class="nv-step is-active" data-label="Conversa"><span>01</span><h3>A gente escuta primeiro</h3><p>Uma conversa pelo WhatsApp para entender o seu negócio, quem é o seu cliente e o que ele precisa encontrar quando chega.</p></li>
-          <li class="nv-step" data-label="Estratégia"><span>02</span><h3>Estudo do seu nicho</h3><p>Olhamos como o seu mercado se comunica, onde os concorrentes erram e o que vai fazer a sua empresa ser lembrada.</p></li>
-          <li class="nv-step" data-label="Design e código"><span>03</span><h3>Design e código autorais</h3><p>Sem tema comprado. Cada tela é desenhada e programada pela Mireva, rápida no celular e pronta para o Google.</p></li>
-          <li class="nv-step" data-label="No ar"><span>04</span><h3>Publicado e acompanhado</h3><p>Você aprova, a gente publica e ajusta. Seu site no ar com WhatsApp integrado e hospedagem resolvida.</p></li>
+          <li class="nv-step is-active" data-label="Conversa"><div class="nv-step-card"><span>01</span><h3>A gente escuta primeiro</h3><p>Uma conversa pelo WhatsApp para entender o seu negócio, quem é o seu cliente e o que ele precisa encontrar quando chega.</p></div></li>
+          <li class="nv-step" data-label="Estratégia"><div class="nv-step-card"><span>02</span><h3>Estudo do seu nicho</h3><p>Olhamos como o seu mercado se comunica, onde os concorrentes erram e o que vai fazer a sua empresa ser lembrada.</p></div></li>
+          <li class="nv-step" data-label="Design e código"><div class="nv-step-card"><span>03</span><h3>Design e código autorais</h3><p>Sem tema comprado. Cada tela é desenhada e programada pela Mireva, rápida no celular e pronta para o Google.</p></div></li>
+          <li class="nv-step" data-label="No ar"><div class="nv-step-card"><span>04</span><h3>Publicado e acompanhado</h3><p>Você aprova, a gente publica e ajusta. Seu site no ar com WhatsApp integrado e hospedagem resolvida.</p></div></li>
         </ol>
       </div>
     </div>
@@ -153,43 +147,31 @@
       <p class="nv-eyebrow">Ofertas</p>
       <h2 class="nv-title nv-split">Um site para hoje. <em>Alguém cuidando dele amanhã.</em></h2>
 
-      <div class="nv-offer-grid">
-        <article class="nv-offer nv-offer-feature nv-reveal" data-spot>
-          <div class="nv-offer-top"><span class="nv-chip">Pronto em poucos dias</span><h3>Site Pronto</h3><p>Um site profissional com a cara da sua empresa, sem pagar caro de uma vez.</p></div>
-          <div class="nv-toggle" role="tablist" aria-label="Tipo de endereço">
-            <button type="button" role="tab" aria-selected="true" data-plan="sub">Subdomínio Mireva</button>
-            <button type="button" role="tab" aria-selected="false" data-plan="own">Domínio próprio</button>
+      <div class="service-carousel-controls"><span>Conheça nossos serviços</span><div><button type="button" data-service-prev aria-label="Ver serviço anterior" aria-controls="service-carousel"><i class="fa-solid fa-arrow-left"></i></button><button type="button" data-service-next aria-label="Ver próximo serviço" aria-controls="service-carousel"><i class="fa-solid fa-arrow-right"></i></button></div></div>
+      <div class="service-explorer" id="service-carousel" data-services tabindex="0" aria-label="Serviços da Mireva">
+        <article class="service-item">
+          <div class="service-panel">
+            <div class="service-visual service-visual-site" aria-hidden="true">
+              <div class="service-browser"><div class="service-browser-bar"><span>● ● ●</span><small>suaempresa.com.br</small></div><img src="img/siteesteticaimagem.webp" alt=""></div><span class="service-floating-label">Sua marca no ar ↗</span>
+              <template id="notificacoes-whatsapp-modelo"><div class="service-toast-stack" data-toasts><div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Novo contato pelo site</b><span>“Oi! Quero agendar um horário.”</span></div><time>agora</time></div><div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Pedido de orçamento</b><span>“Vocês atendem no sábado?”</span></div><time>2 min</time></div><div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Novo contato pelo site</b><span>“Vi o site, qual o valor?”</span></div><time>5 min</time></div></div></template>
+            </div>
+            <div class="service-detail"><div class="service-detail-heading"><div><span class="service-kicker">Pronto em poucos dias</span><h3>Landing Page</h3></div></div><p>Uma página profissional para apresentar sua empresa, seus serviços e facilitar o contato.</p>
+              <div class="nv-toggle" role="group" aria-label="Tipo de endereço"><button type="button" aria-pressed="true" data-plan="sub">Subdomínio Mireva</button><button type="button" aria-pressed="false" data-plan="own">Domínio próprio</button></div>
+              <div class="service-pricing" data-price="sub"><span>À vista <strong>R$ 149,90</strong></span><span>ou 3x de R$ 59,90<small>suaempresa.mirevadesign.com.br</small></span></div>
+              <div class="service-pricing" data-price="own" hidden><span>À vista <strong>R$ 249,90</strong></span><span>ou 6x de R$ 49,90<small>suaempresa.com.br</small></span></div>
+              <ul class="nv-list"><li>Design personalizado e responsivo</li><li>Integração com WhatsApp</li><li>Hospedagem inclusa</li><li data-only-own hidden>Domínio próprio e mais personalização</li></ul>
+              <a href="https://wa.me/5511918427189?text=Ol%C3%A1!%20Quero%20uma%20Landing%20Page%20da%20Mireva." target="_blank" rel="noopener" class="nv-btn nv-btn-light">Quero minha landing page <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
           </div>
-          <div class="nv-price" data-price="sub"><small>à vista</small><strong>R$ 149,90</strong><span>ou 3x de R$ 59,90</span><em>suaempresa.mirevadesign.com.br</em></div>
-          <div class="nv-price" data-price="own" hidden><small>à vista</small><strong>R$ 249,90</strong><span>ou 6x de R$ 49,90</span><em>suaempresa.com.br</em></div>
-          <ul class="nv-list">
-            <li>Design personalizado e responsivo</li>
-            <li>Integração com WhatsApp</li>
-            <li>Hospedagem inclusa</li>
-            <li data-only-own hidden>Domínio próprio e mais personalização</li>
-          </ul>
-          <a href="https://wa.me/5511918427189?text=Ol%C3%A1!%20Quero%20o%20Site%20Pronto%20da%20Mireva." target="_blank" rel="noopener" class="nv-btn nv-btn-light">Quero o Site Pronto <i class="fa-solid fa-arrow-right"></i></a>
         </article>
-
-        <article class="nv-offer nv-reveal" data-spot>
-          <div class="nv-offer-top"><span class="nv-chip">Sob medida</span><h3>Landing Page</h3><p>Uma página desenhada do zero para campanha, lançamento ou captação de clientes.</p></div>
-          <div class="nv-price"><small>a partir de</small><strong>R$ 450</strong></div>
-          <ul class="nv-list"><li>Design exclusivo, sem modelo</li><li>Texto organizado para converter</li><li>Pronta para anúncios e Pixel</li></ul>
-          <a href="#contato" class="nv-btn">Quero uma landing page <i class="fa-solid fa-arrow-right"></i></a>
+        <article class="service-item">
+          <div class="service-panel"><div class="service-visual service-visual-landing" aria-hidden="true"><div class="service-browser service-browser-tall"><div class="service-browser-bar"><span>● ● ●</span><small>Seu próximo projeto</small></div><img src="img/landingPages/landingPagesRoupa.webp" alt="" loading="lazy"></div><span class="service-floating-label">Uma ideia. Uma direção. ↗</span></div><div class="service-detail"><span class="service-kicker">Sob medida</span><h3>Site Institucional</h3><p>Um site sob medida para apresentar sua empresa, seus serviços e sua marca.</p><div class="service-pricing"><span>A partir de <strong>R$ 450</strong></span></div><ul class="nv-list"><li>Design exclusivo, sem modelo</li><li>Conteúdo organizado para sua empresa</li><li>Presença profissional na internet</li></ul><a href="#contato" class="nv-btn nv-btn-light">Quero um site institucional <i class="fa-solid fa-arrow-right"></i></a></div></div>
         </article>
-
-        <article class="nv-offer nv-reveal" data-spot id="projeto-20">
-          <div class="nv-offer-top"><span class="nv-chip">Mensal</span><h3>Mireva Ativa</h3><p>O site não fica parado: métricas, ajustes e alguém estudando o seu nicho com você.</p></div>
-          <div class="nv-price"><small>plano mensal</small><strong>Sob consulta</strong></div>
-          <ul class="nv-list"><li>Relatório de acessos e contatos</li><li>Ajustes e atualizações contínuas</li><li>Acompanhamento do nicho</li></ul>
-          <a href="#contato" class="nv-btn">Conhecer a Mireva Ativa <i class="fa-solid fa-arrow-right"></i></a>
+        <article class="service-item" id="projeto-20">
+          <div class="service-panel"><div class="service-visual service-visual-active" aria-hidden="true"><div class="service-update"><span class="service-update-icon"><i class="fa-solid fa-sparkles">✦</i></span><div><small>ACOMPANHAMENTO CONTÍNUO</small><b>Seu site em movimento.</b><p>Uma presença digital que acompanha o seu negócio.</p></div><div class="service-update-list"><span><i class="fa-solid fa-check"></i> Acessos e contatos</span><span><i class="fa-solid fa-check"></i> Página profissional</span><span><i class="fa-solid fa-check"></i> Acompanhamento de métricas</span></div></div><span class="service-floating-label">Seu site sempre ativo ↗</span></div><div class="service-detail"><span class="service-kicker">Plano mensal</span><h3>Mireva Ativa</h3><p>Uma página profissional em plano mensal, com acompanhamento de métricas para entender seus resultados.</p><div class="service-pricing"><span>Por mês <strong>R$ 69,90</strong></span></div><ul class="nv-list"><li>Página adaptada para sua empresa</li><li>Plano mensal</li><li>Acompanhamento de métricas</li></ul><a href="projeto-20/index.html" class="nv-btn nv-btn-light">Conhecer a Mireva Ativa <i class="fa-solid fa-arrow-right"></i></a></div></div>
         </article>
-
-        <article class="nv-offer nv-reveal" data-spot>
-          <div class="nv-offer-top"><span class="nv-chip">Projeto</span><h3>Sistemas &amp; Automações</h3><p>Agenda, estoque, cadastros e rotinas que hoje vivem em planilha, num sistema feito para você.</p></div>
-          <div class="nv-price"><small>escopo fechado</small><strong>Sob consulta</strong></div>
-          <ul class="nv-list"><li>Acesso em qualquer dispositivo</li><li>Automação de tarefas repetitivas</li><li>Treinamento e suporte</li></ul>
-          <a href="#sistemas" class="nv-btn">Ver como funciona <i class="fa-solid fa-arrow-right"></i></a>
+        <article class="service-item">
+          <div class="service-panel"><div class="service-visual service-visual-system" aria-hidden="true"><div class="service-browser"><div class="service-browser-bar"><span>● ● ●</span><small>Seu negócio, mais organizado</small></div><img src="img/sistemaotica.webp" alt="" loading="lazy"></div><span class="service-floating-label">Feito para sua rotina ↗</span></div><div class="service-detail"><span class="service-kicker">Projeto sob medida</span><h3>Sistemas &amp; Automações</h3><p>Agenda, estoque, cadastros e rotinas que hoje vivem em planilha, num sistema feito para você.</p><div class="service-pricing"><span>Escopo fechado <strong>Sob consulta</strong></span></div><ul class="nv-list"><li>Acesso em qualquer dispositivo</li><li>Automação de tarefas repetitivas</li><li>Treinamento e suporte</li></ul><a href="#sistemas" class="nv-btn nv-btn-light">Ver como funciona <i class="fa-solid fa-arrow-right"></i></a></div></div>
         </article>
       </div>
     </div>
@@ -217,56 +199,6 @@
       <a class="nv-case" data-tilt href="https://www.behance.net/gallery/252466063/Site-institucional-Tarot" target="_blank" rel="noopener"><div class="nv-case-img"><img src="img/behance/manifestar-tarot.png" alt="Site institucional de tarot" loading="lazy"></div><span>Site institucional · Tarot</span><h3>Mistério com organização</h3><p>Um site institucional que acolhe e explica antes de vender.</p></a>
     </div>
     <div class="nv-wrap"><a class="nv-link" href="https://www.behance.net/mirevadesign" target="_blank" rel="noopener">Ver todos os cases no Behance <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-  </section>
-
-  <!-- ========== POR QUE A MIREVA (BENTO) ========== -->
-  <section class="nv-section nv-why" id="sobre">
-    <div class="nv-wrap">
-      <div class="nv-why-head">
-        <div>
-          <p class="nv-eyebrow">Por que a Mireva</p>
-          <h2 class="nv-title nv-split">Quem desenha <em>é quem programa.</em></h2>
-        </div>
-        <p class="nv-why-sub nv-reveal">Sem repassar seu projeto para terceiros, sem tema comprado e sem sumir depois da entrega.</p>
-      </div>
-
-      <div class="nv-bento">
-        <article class="nv-tile nv-tile-orbit nv-reveal" data-spot>
-          <div class="nv-tile-top"><span class="nv-tile-icon"><i class="fa-solid fa-code"></i></span><small>01 / 03</small></div>
-          <div class="nv-orbit" aria-hidden="true">
-            <div class="nv-ring nv-ring-1"><span>HTML</span><span>SEO</span></div>
-            <div class="nv-ring nv-ring-2"><span>CSS</span><span>Pixel</span><span>JavaScript</span></div>
-            <div class="nv-ring nv-ring-3"><span>WhatsApp</span><span>Google</span></div>
-            <div class="nv-orbit-core"><img src="img/logo-branca.png" alt=""></div>
-          </div>
-          <h3>Código autoral</h3>
-          <p>Cada linha é escrita pela Mireva. Seu site não depende de plugin, tema ou plataforma alugada.</p>
-        </article>
-
-        <article class="nv-tile nv-tile-blue nv-reveal" data-spot>
-          <div class="nv-tile-top"><span class="nv-tile-icon"><i class="fa-brands fa-whatsapp"></i></span><small>02 / 03</small></div>
-          <h3>Contato que chega</h3>
-          <p>Cada botão leva direto para o seu WhatsApp, com a mensagem pronta.</p>
-          <div class="nv-toasts" aria-hidden="true" data-toasts>
-            <div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Novo contato pelo site</b><span>“Oi! Quero agendar um horário.”</span></div><time>agora</time></div>
-            <div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Pedido de orçamento</b><span>“Vocês atendem no sábado?”</span></div><time>2 min</time></div>
-            <div class="nv-toast"><i class="fa-brands fa-whatsapp"></i><div><b>Novo contato pelo site</b><span>“Vi o site, qual o valor?”</span></div><time>5 min</time></div>
-          </div>
-        </article>
-
-        <article class="nv-tile nv-tile-light nv-reveal" data-spot>
-          <div class="nv-tile-top"><span class="nv-tile-icon"><i class="fa-solid fa-mobile-screen"></i></span><small>03 / 03</small></div>
-          <h3>Feito para o celular</h3>
-          <p>Leve, rápido e pensado primeiro para a tela onde seu cliente realmente está.</p>
-          <div class="nv-meters" data-meters aria-hidden="true">
-            <div><span>Velocidade</span><i style="--to: 96%"></i></div>
-            <div><span>Boas práticas</span><i style="--to: 100%"></i></div>
-            <div><span>Pronto para o Google</span><i style="--to: 92%"></i></div>
-          </div>
-          <div class="nv-pills"><span>Responsivo</span><span>Imagens otimizadas</span><span>SEO básico</span></div>
-        </article>
-      </div>
-    </div>
   </section>
 
   <!-- ========== SISTEMAS ========== -->
@@ -299,7 +231,7 @@
         <h2 class="nv-title nv-split">Domínio, mensalidade, renovação. <em>Sem letra miúda.</em></h2>
       </div>
       <div class="nv-faq-list">
-        <details class="nv-q" open><summary>Preciso pagar mensalidade?</summary><p>Não. O Site Pronto e a landing page são pagamento único. Só existe mensalidade se você escolher a Mireva Ativa, que é o acompanhamento contínuo do seu site.</p></details>
+        <details class="nv-q" open><summary>Preciso pagar mensalidade?</summary><p>Não. A landing page e o site institucional são pagamento único. Só existe mensalidade se você escolher a Mireva Ativa, que oferece uma página em plano mensal com acompanhamento de métricas.</p></details>
         <details class="nv-q"><summary>E a hospedagem, até quando?</summary><p>No subdomínio da Mireva (suaempresa.mirevadesign.com.br), a hospedagem é renovada por nós, sem custo para você. Com domínio próprio, existe uma taxa anual de renovação do domínio, informada antes de fechar.</p></details>
         <details class="nv-q"><summary>Posso usar o domínio que já tenho?</summary><p>Pode. A gente conecta o site ao seu domínio atual e cuida da configuração.</p></details>
         <details class="nv-q"><summary>Vocês escrevem os textos?</summary><p>Você envia as informações principais e a gente organiza, ajusta e escreve o que for preciso para o site ficar claro e convincente.</p></details>
@@ -335,7 +267,7 @@
         <h4>Navegação</h4>
         <a href="#servicos">Soluções</a>
         <a href="#portfolio">Portfólio</a>
-        <a href="#projeto-20">Projeto 20</a>
+        <a href="projeto-20/index.html">Mireva Ativa</a>
         <a href="#faq">FAQ</a>
         <a href="#contato">Contato</a>
       </div>
@@ -357,6 +289,6 @@
 
   <a href="https://wa.me/5511918427189" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
   <script src="script.js?v=22"></script>
-  <script src="novo.js?v=2"></script>
+  <script src="novo.js?v=9"></script>
 </body>
 </html>

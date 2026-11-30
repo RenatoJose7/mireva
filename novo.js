@@ -122,11 +122,32 @@
   const big = document.querySelector('[data-step-big]');
   const bar = document.querySelector('[data-step-bar]');
   const stacked = window.matchMedia('(max-width: 980px)');
+  const laptop = process?.querySelector('.nv-laptop');
+  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let scrollTilt = 0;
+  let scrollLift = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let stepTilt = 0;
+  const updateLaptop = () => {
+    if (!laptop || reduced || stacked.matches) return;
+    laptop.style.transform = `perspective(900px) translateY(${scrollLift}px) rotateX(${-14 + pointerY}deg) rotateY(${stepTilt + scrollTilt + pointerX}deg)`;
+  };
+  if (laptop && canTilt.matches && !reduced) {
+    laptop.addEventListener('pointermove', event => {
+      const rect = laptop.getBoundingClientRect();
+      pointerX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1)) * 14;
+      pointerY = -Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1)) * 6;
+      updateLaptop();
+    });
+    laptop.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; updateLaptop(); });
+  }
   let active = -1;
 
   const setStep = index => {
     if (index === active) return;
     active = index;
+    stepTilt = index % 2 === 0 ? -10 : 10;
     const n = String(index + 1).padStart(2, '0');
     steps.forEach((s, i) => s.classList.toggle('is-active', i === index));
     screens.forEach((s, i) => s.classList.toggle('is-active', i === index));
@@ -149,9 +170,27 @@
     }
 
     if (process && steps.length && !stacked.matches) {
-      const r = process.getBoundingClientRect();
-      const p = Math.min(.999, Math.max(0, -r.top / (r.height - vh)));
-      setStep(Math.floor(p * steps.length));
+      const target = vh * .5;
+      let nearest = 0;
+      let distance = Infinity;
+      steps.forEach((step, index) => {
+        const rect = step.getBoundingClientRect();
+        const d = Math.abs(rect.top + rect.height / 2 - target);
+        if (d < distance) { distance = d; nearest = index; }
+      });
+      setStep(nearest);
+      const processRect = process.getBoundingClientRect();
+      document.documentElement.classList.toggle('nv-process-snapping', !reduced && processRect.top < vh * .45 && processRect.bottom > vh * .55);
+      if (laptop && !reduced) {
+        const rect = steps[nearest].getBoundingClientRect();
+        const progress = Math.max(-1, Math.min(1, (target - (rect.top + rect.height / 2)) / (vh * .6)));
+        scrollLift = progress * -12;
+        scrollTilt = progress * 7;
+        updateLaptop();
+      }
+    } else {
+      document.documentElement.classList.remove('nv-process-snapping');
+      if (laptop) laptop.style.transform = '';
     }
   };
   window.addEventListener('scroll', () => {
@@ -161,10 +200,17 @@
   onScroll();
 
   // Alternância de preço do Site Pronto
+  const serviceCarousel = document.querySelector('[data-services]');
+  const serviceMove = direction => {
+    const card = serviceCarousel?.querySelector('.service-item');
+    if (card) serviceCarousel.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: reduced ? 'auto' : 'smooth' });
+  };
+  document.querySelector('[data-service-prev]')?.addEventListener('click', () => serviceMove(-1));
+  document.querySelector('[data-service-next]')?.addEventListener('click', () => serviceMove(1));
   document.querySelectorAll('.nv-toggle button').forEach(btn => {
     btn.addEventListener('click', () => {
       const plan = btn.dataset.plan;
-      btn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      btn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       document.querySelectorAll('[data-price]').forEach(el => { el.hidden = el.dataset.price !== plan; });
       document.querySelectorAll('[data-only-own]').forEach(el => { el.hidden = plan !== 'own'; });
     });

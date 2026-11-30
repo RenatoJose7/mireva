@@ -28,7 +28,7 @@ const particleCanvas = document.querySelector('.p20-hero-particles');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarsePointer = window.matchMedia('(pointer: coarse)');
 
-if (hero && particleCanvas && !reduceMotion) {
+if (hero && particleCanvas && !reduceMotion && !window.mirevaWebGLParticles) {
   const context = particleCanvas.getContext('2d');
   const pointer = { x: 0, y: 0, active: false };
   let particles = [];
@@ -36,14 +36,16 @@ if (hero && particleCanvas && !reduceMotion) {
   let height = 0;
 
   const createParticles = () => {
-    const count = width < 781 ? 42 : 108;
-    particles = Array.from({ length: count }, () => {
-      const side = Math.random() < .5 ? 0 : 1;
-      const edgePosition = side ? .72 + Math.random() * .28 : Math.random() * .28;
-      const x = Math.random() < .18 ? Math.random() * width : edgePosition * width;
-      const y = Math.random() * height;
-      return { x, y, homeX: x, homeY: y, vx: 0, vy: 0, radius: .8 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2 };
-    });
+    const count = width < 781 ? 260 : 620;
+    const colors = ['131,185,221', '106,151,224', '169,141,221', '208,220,245'];
+    particles = Array.from({ length: count }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      distance: Math.sqrt(Math.random()),
+      speed: .000018 + Math.random() * .000025,
+      size: .55 + Math.random() * 1.05,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      phase: Math.random() * Math.PI * 2
+    }));
   };
 
   const resizeParticles = () => {
@@ -57,36 +59,41 @@ if (hero && particleCanvas && !reduceMotion) {
     createParticles();
   };
 
+  let visible = true;
+  let lastTime = 0;
   const animateParticles = time => {
-    context.clearRect(0, 0, width, height);
-    const isCoarsePointer = coarsePointer.matches;
-    particles.forEach(particle => {
-      if (pointer.active && !isCoarsePointer) {
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.hypot(dx, dy) || 1;
-        const radius = 195;
-        if (distance < radius) {
-          const force = (1 - distance / radius) * .58;
-          particle.vx += (dx / distance) * force;
-          particle.vy += (dy / distance) * force;
+    if (visible) {
+      const delta = Math.min(time - (lastTime || time), 40);
+      context.clearRect(0, 0, width, height);
+      const centerX = width * .5;
+      const centerY = height * .48;
+      particles.forEach(p => {
+        p.distance += p.speed * delta;
+        if (p.distance > 1.15) p.distance = .05 + Math.random() * .08;
+        const radius = p.distance * Math.max(width * .72, height * .8);
+        let x = centerX + Math.cos(p.angle) * radius;
+        let y = centerY + Math.sin(p.angle) * radius * .72;
+        if (pointer.active && !coarsePointer.matches) {
+          const dx = x - pointer.x, dy = y - pointer.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const push = Math.max(0, 1 - distance / 120) * 24;
+          x += dx / distance * push; y += dy / distance * push;
         }
-      }
-
-      particle.vx += (particle.homeX - particle.x) * .0018 + Math.cos(time * .0007 + particle.phase) * .002;
-      particle.vy += (particle.homeY - particle.y) * .0018 + Math.sin(time * .0007 + particle.phase) * .002;
-      particle.vx *= .92;
-      particle.vy *= .92;
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      context.beginPath();
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(131, 185, 221, .58)';
-      context.fill();
-    });
+        const alpha = Math.min(.75, .18 + p.distance * .6) * (.8 + .2 * Math.sin(time * .001 + p.phase));
+        context.save();
+        context.translate(x, y);
+        context.rotate(p.angle);
+        context.fillStyle = 'rgba(' + p.color + ',' + alpha + ')';
+        context.beginPath();
+        context.ellipse(0, 0, p.size * (1 + p.distance), p.size * .55, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      });
+    }
+    lastTime = time;
     requestAnimationFrame(animateParticles);
   };
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(hero);
 
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
