@@ -1,52 +1,46 @@
 # Mireva Design & Sistemas
 
-**Site institucional e vitrine de soluções digitais para empresas.**
+[Site da Mireva](https://mirevadesign.com.br/), empresa que desenvolve sites, sistemas e automações para negócios.
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+A página inicial parte de duas situações comuns. Quem precisa ser encontrado no Google pode comparar sites e ver exemplos de trabalhos. Quem já atende clientes, mas controla tudo em planilhas e mensagens, encontra exemplos de processos que podem virar um sistema.
 
-**[Visitar o site](https://mirevadesign.com.br/)** · **[GitHub do desenvolvedor](https://github.com/RenatoJose7)**
+![Apresentação da Mireva](img/mireva-social.png)
 
-## Sobre o projeto
+## O que já funciona
 
-Website desenvolvido para apresentar a **Mireva Design & Sistemas**, empreendimento que cria sites, sistemas, automações e experiências digitais para negócios. A proposta é traduzir os serviços da empresa em uma experiência online acessível, com páginas específicas para cada categoria.
+- **[Sites](sites.html)** apresenta formatos de página e ajuda a escolher o que faz sentido para cada empresa.
+- **[Sistemas](sistemas.html)** mostra como organizar processos internos e automatizar tarefas.
+- **[Mireva Ativa](projeto-20/index.html)** permite comparar as opções Essential e Essential Pro e conhecer as etapas de entrega.
+- **Contato pelo WhatsApp** abre uma conversa com uma mensagem ligada ao serviço escolhido. Ao clicar em “Quero minha landing page”, por exemplo, o visitante já leva esse pedido para a conversa.
 
-## Funcionalidades e soluções
+## Como é feito
 
-- Página inicial institucional.
-- Páginas dedicadas a desenvolvimento de **sites** e **sistemas**.
-- Interações e componentes implementados com JavaScript.
-- Layout responsivo e identidade visual própria.
-- Recursos de indexação: `robots.txt`, `sitemap.xml` e `llms.txt`.
-- Páginas adicionais na pasta `projeto-20/`.
+| Parte | Onde fica |
+|---|---|
+| Conteúdo e navegação | [index.html](index.html) e páginas de cada serviço |
+| Estilos da página inicial | [novo.css](novo.css) e [novo-fx.css](novo-fx.css) |
+| Interações | [script.js](script.js) e [novo.js](novo.js) |
+| Efeito em WebGL da Mireva Ativa | [hero-webgl.js](projeto-20/hero-webgl.js) |
+| Descoberta das páginas | [sitemap.xml](sitemap.xml) e [robots.txt](robots.txt) |
 
-## Tecnologias
+O navegador recebe HTML, CSS e JavaScript diretamente. A Mireva Ativa tem folhas de estilo e scripts próprios em [projeto-20](projeto-20), o que permite alterar a campanha separadamente das páginas de serviços.
 
-HTML5, CSS3 e JavaScript. A interface principal não depende de um framework de frontend.
+## Rodar
 
-## Estrutura
+Com Python 3, execute na raiz do repositório.
 
-```text
-├── index.html
-├── sites.html
-├── sistemas.html
-├── style.css
-├── mireva.css
-├── script.js
-├── img/
-├── fonts/
-└── projeto-20/
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Execução local
+Abra <http://127.0.0.1:8000>. Não há dependências para instalar nem etapa de compilação.
 
-Clone o repositório e abra a pasta com um servidor estático, como o **Live Server** do VS Code. A página de entrada é `index.html`.
+## Conferir
 
-## Minha atuação
+1. Em uma janela estreita, abra o menu e navegue entre Sites, Sistemas e Mireva Ativa.
+2. Na Mireva Ativa, abra as duas opções e confira se cada uma leva à página correspondente.
+3. Abra o contato de uma landing page e confira a mensagem sugerida no WhatsApp. Pode fechar sem enviar.
 
-Sou cofundador da Mireva e participo da implementação das soluções digitais e da evolução técnica dos projetos.
+## Minha participação
 
----
-
-**[Renato José](https://github.com/RenatoJose7)** · **[Mireva](https://mirevadesign.com.br/)**
+Sou [Renato José](https://github.com/RenatoJose7), cofundador da Mireva. Trabalho na implementação e na evolução técnica das soluções digitais da empresa.
